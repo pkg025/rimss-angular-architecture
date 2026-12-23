@@ -1,7 +1,7 @@
 import {
   Component, OnInit, inject, signal, computed
 } from '@angular/core';
-import { CommonModule } from '@angular/common';
+
 import { RouterModule, ActivatedRoute } from '@angular/router';
 import { SearchService } from '../../core/services/search.service';
 import { Product } from '../../core/models/product.model';
@@ -11,7 +11,7 @@ import { PriceDisplayComponent } from '../../shared/price-display/price-display.
 @Component({
   selector: 'app-product-detail',
   standalone: true,
-  imports: [CommonModule, RouterModule, StarRatingComponent, PriceDisplayComponent],
+  imports: [RouterModule, StarRatingComponent, PriceDisplayComponent],
   templateUrl: './product-detail.component.html',
   styleUrl: './product-detail.component.scss'
 })

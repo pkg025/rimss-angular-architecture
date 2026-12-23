@@ -1,7 +1,7 @@
 import {
   Component, OnInit, OnDestroy, inject, signal, computed
 } from '@angular/core';
-import { CommonModule } from '@angular/common';
+
 import { RouterModule } from '@angular/router';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
 import {
@@ -15,7 +15,7 @@ import { PriceDisplayComponent } from '../../shared/price-display/price-display.
 @Component({
   selector: 'app-product-search',
   standalone: true,
-  imports: [CommonModule, RouterModule, ReactiveFormsModule, StarRatingComponent, PriceDisplayComponent],
+  imports: [RouterModule, ReactiveFormsModule, StarRatingComponent, PriceDisplayComponent],
   templateUrl: './product-search.component.html',
   styleUrl: './product-search.component.scss'
 })
