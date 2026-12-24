@@ -1,5 +1,10 @@
 import { Routes } from '@angular/router';
 
+/**
+ * Core application routes. Plugin routes (e.g. `plugin/offers`) are NOT listed here —
+ * they are contributed at bootstrap by the PluginRegistry via the `ROUTES` provider in
+ * app.config.ts. The `**` wildcard is also provided there so it stays after plugin routes.
+ */
 export const routes: Routes = [
   { path: '', redirectTo: 'search', pathMatch: 'full' },
   {
@@ -14,12 +19,9 @@ export const routes: Routes = [
       import('./features/product-detail/product-detail.component')
         .then(m => m.ProductDetailComponent)
   },
-  {
-    // Plugin route — loadComponent directly, no module wrapper needed in Angular 19
-    path: 'plugin/offers',
-    loadComponent: () =>
-      import('./plugins/offers/offers.component')
-        .then(m => m.OffersComponent),
-  },
+];
+
+/** Catch-all, provided after plugin routes so it never shadows them. */
+export const fallbackRoutes: Routes = [
   { path: '**', redirectTo: 'search' },
 ];

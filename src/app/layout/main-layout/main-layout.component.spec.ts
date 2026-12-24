@@ -23,9 +23,9 @@ describe('MainLayoutComponent', () => {
     expect(compiled.querySelector('.nav-brand')?.textContent?.trim()).toBe('YCompany');
   });
 
-  it('should initialise offersVisible as a boolean', () => {
+  it('should expose plugin widgets as a signal array', () => {
     const fixture = TestBed.createComponent(MainLayoutComponent);
     fixture.detectChanges();
-    expect(typeof fixture.componentInstance.offersVisible).toBe('boolean');
+    expect(Array.isArray(fixture.componentInstance.widgets())).toBe(true);
   });
 });

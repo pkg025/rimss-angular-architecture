@@ -7,9 +7,9 @@
     </nav>
   </header>
 
-  <!-- Pluggable Offers Banner (registered via PluginRegistry) -->
-  @if (offersVisible) {
-    <app-offers theme="dark"/>
+  <!-- Pluggable widgets — rendered dynamically from the PluginRegistry -->
+  @for (widget of widgets(); track widget.component) {
+    <ng-container *ngComponentOutlet="widget.component; inputs: widget.inputs"/>
   }
 
   <!-- Routed page content -->
