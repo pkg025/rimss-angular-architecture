@@ -1,4 +1,4 @@
-import { Component, input, computed } from '@angular/core';
+import { Component, input, computed, ChangeDetectionStrategy } from '@angular/core';
 
 @Component({
   selector: 'app-price-display',
@@ -14,6 +14,7 @@ import { Component, input, computed } from '@angular/core';
       <span class="price-regular">£{{ price() }}</span>
     }
   `,
+  changeDetection: ChangeDetectionStrategy.Eager,
   styles: [`
     :host { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
     .price-sale { font-size: 1.25rem; font-weight: 700; color: #c0392b; }

@@ -1,5 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { provideHttpClient } from '@angular/common/http';
+import { provideHttpClient, withXhr } from '@angular/common/http';
 import { provideRouter } from '@angular/router';
 import { ProductDetailComponent } from './product-detail.component';
 
@@ -10,7 +10,7 @@ describe('ProductDetailComponent', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [ProductDetailComponent],
-      providers: [provideHttpClient(), provideRouter([])]
+      providers: [provideHttpClient(withXhr()), provideRouter([])]
     }).compileComponents();
 
     fixture = TestBed.createComponent(ProductDetailComponent);

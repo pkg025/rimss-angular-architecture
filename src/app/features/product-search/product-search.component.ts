@@ -1,5 +1,6 @@
 import {
-  Component, OnInit, OnDestroy, inject, signal, computed
+  Component, OnInit, OnDestroy, inject, signal, computed,
+  ChangeDetectionStrategy
 } from '@angular/core';
 
 import { RouterModule } from '@angular/router';
@@ -17,6 +18,7 @@ import { PriceDisplayComponent } from '../../shared/price-display/price-display.
   standalone: true,
   imports: [RouterModule, ReactiveFormsModule, StarRatingComponent, PriceDisplayComponent],
   templateUrl: './product-search.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './product-search.component.scss'
 })
 export class ProductSearchComponent implements OnInit, OnDestroy {

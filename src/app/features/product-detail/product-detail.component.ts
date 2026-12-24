@@ -1,5 +1,6 @@
 import {
-  Component, OnInit, inject, signal, computed
+  Component, OnInit, inject, signal, computed,
+  ChangeDetectionStrategy
 } from '@angular/core';
 
 import { RouterModule, ActivatedRoute } from '@angular/router';
@@ -13,6 +14,7 @@ import { PriceDisplayComponent } from '../../shared/price-display/price-display.
   standalone: true,
   imports: [RouterModule, StarRatingComponent, PriceDisplayComponent],
   templateUrl: './product-detail.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './product-detail.component.scss'
 })
 export class ProductDetailComponent implements OnInit {

@@ -1,4 +1,4 @@
-import { Component, Input, signal } from '@angular/core';
+import { Component, Input, signal, ChangeDetectionStrategy } from '@angular/core';
 
 export interface Offer {
   id: number;
@@ -13,6 +13,7 @@ export interface Offer {
   standalone: true,
   imports: [],
   templateUrl: './offers.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './offers.component.scss'
 })
 export class OffersComponent {

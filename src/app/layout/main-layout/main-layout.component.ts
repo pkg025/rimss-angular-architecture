@@ -1,4 +1,4 @@
-import { Component, OnInit, inject } from '@angular/core';
+import { Component, OnInit, inject, ChangeDetectionStrategy } from '@angular/core';
 import { RouterModule } from '@angular/router';
 import { PluginRegistry } from '../../plugins/plugin-registry.service';
 import { OffersComponent } from '../../plugins/offers/offers.component';
@@ -8,6 +8,7 @@ import { OffersComponent } from '../../plugins/offers/offers.component';
   standalone: true,
   imports: [RouterModule, OffersComponent],
   templateUrl: './main-layout.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './main-layout.component.scss'
 })
 export class MainLayoutComponent implements OnInit {

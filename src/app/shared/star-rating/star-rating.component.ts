@@ -1,4 +1,4 @@
-import { Component, input, computed } from '@angular/core';
+import { Component, input, computed, ChangeDetectionStrategy } from '@angular/core';
 
 @Component({
   selector: 'app-star-rating',
@@ -9,6 +9,7 @@ import { Component, input, computed } from '@angular/core';
       <span class="rating-val">{{ rating() }}{{ outOfFive() ? ' out of 5' : '' }}</span>
     }
   `,
+  changeDetection: ChangeDetectionStrategy.Eager,
   styles: [`
     :host { display: inline-flex; align-items: center; gap: 4px; }
     .stars { color: #c9a84c; letter-spacing: 1px; }
