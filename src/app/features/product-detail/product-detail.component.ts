@@ -14,7 +14,7 @@ import { PriceDisplayComponent } from '../../shared/price-display/price-display.
   standalone: true,
   imports: [RouterModule, StarRatingComponent, PriceDisplayComponent],
   templateUrl: './product-detail.component.html',
-  changeDetection: ChangeDetectionStrategy.Eager,
+  changeDetection: ChangeDetectionStrategy.OnPush,
   styleUrl: './product-detail.component.scss'
 })
 export class ProductDetailComponent implements OnInit {

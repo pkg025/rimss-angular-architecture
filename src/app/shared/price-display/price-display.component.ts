@@ -14,7 +14,7 @@ import { Component, input, computed, ChangeDetectionStrategy } from '@angular/co
       <span class="price-regular">£{{ price() }}</span>
     }
   `,
-  changeDetection: ChangeDetectionStrategy.Eager,
+  changeDetection: ChangeDetectionStrategy.OnPush,
   styles: [`
     :host { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
     .price-sale { font-size: 1.25rem; font-weight: 700; color: #c0392b; }

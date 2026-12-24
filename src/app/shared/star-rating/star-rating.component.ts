@@ -9,7 +9,7 @@ import { Component, input, computed, ChangeDetectionStrategy } from '@angular/co
       <span class="rating-val">{{ rating() }}{{ outOfFive() ? ' out of 5' : '' }}</span>
     }
   `,
-  changeDetection: ChangeDetectionStrategy.Eager,
+  changeDetection: ChangeDetectionStrategy.OnPush,
   styles: [`
     :host { display: inline-flex; align-items: center; gap: 4px; }
     .stars { color: #c9a84c; letter-spacing: 1px; }

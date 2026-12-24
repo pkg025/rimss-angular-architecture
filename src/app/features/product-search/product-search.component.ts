@@ -18,7 +18,7 @@ import { PriceDisplayComponent } from '../../shared/price-display/price-display.
   standalone: true,
   imports: [RouterModule, ReactiveFormsModule, StarRatingComponent, PriceDisplayComponent],
   templateUrl: './product-search.component.html',
-  changeDetection: ChangeDetectionStrategy.Eager,
+  changeDetection: ChangeDetectionStrategy.OnPush,
   styleUrl: './product-search.component.scss'
 })
 export class ProductSearchComponent implements OnInit, OnDestroy {

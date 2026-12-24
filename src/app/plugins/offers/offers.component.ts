@@ -13,7 +13,7 @@ export interface Offer {
   standalone: true,
   imports: [],
   templateUrl: './offers.component.html',
-  changeDetection: ChangeDetectionStrategy.Eager,
+  changeDetection: ChangeDetectionStrategy.OnPush,
   styleUrl: './offers.component.scss'
 })
 export class OffersComponent {
