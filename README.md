@@ -1,6 +1,13 @@
 # RimssApp
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 19.2.24.
+RIMSS working-sample app, built with [Angular](https://angular.dev) 22 (Angular CLI 22) on the
+`@angular/build` build system.
+
+## Prerequisites
+
+- **Node.js 22+** (`^22.22.3 || ^24.15.0 || >=26`). A `.nvmrc` pins Node 22 — run `nvm use` before any
+  `npm`/`ng` command.
+- Install dependencies with `npm install`.
 
 ## Development server
 
@@ -36,13 +43,35 @@ ng build
 
 This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
 
+## Server-side rendering (SSR)
+
+The app is server-rendered via the `@angular/build:application` builder and the `AngularNodeAppEngine`
+(see `src/server.ts`). Render modes per route are configured in `src/app/app.routes.server.ts`
+(`product/:id` is server-rendered on request; the other routes are prerendered).
+
+To build and run the SSR server:
+
+```bash
+ng build
+npm run serve:ssr:rimss-app
+```
+
+The server listens on `http://localhost:4000`.
+
+> **Security note:** `angular.json` sets `security.allowedHosts` to `["localhost", "127.0.0.1"]` for
+> local use. An empty list denies all hosts, so when deploying, add your production domain(s) here.
+> This value is baked into the build, so changing it requires a rebuild.
+
 ## Running unit tests
 
-To execute unit tests with the [Karma](https://karma-runner.github.io) test runner, use the following command:
+Unit tests run on [Vitest](https://vitest.dev) via the `@angular/build:unit-test` builder:
 
 ```bash
 ng test
 ```
+
+Business-layer logic (`SearchService`, `PluginRegistry`) is covered by dedicated specs alongside the
+component tests.
 
 ## Running end-to-end tests
 
